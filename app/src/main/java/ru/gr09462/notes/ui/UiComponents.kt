@@ -55,13 +55,13 @@ fun EditNotePanel(
                 value = title,
                 onValueChange = { title = it },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Заголовок заметки") }
+                placeholder = { Text(stringResource(R.string.note_title)) }
             )
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Текст заметки") }
+                placeholder = { Text(stringResource(R.string.note_text)) }
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 categories.forEach { category ->
@@ -78,7 +78,7 @@ fun EditNotePanel(
                     title = ""; text = ""
                 },
                 enabled = title.isNotBlank(),
-            ) { Text(stringResource(R.string.add_note)) }
+            ) { Text(stringResource(if (note != null) R.string.edit_note else R.string.add_note)) }
         }
     }
 }
@@ -95,7 +95,9 @@ fun NoteCard(
     })) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(
-                Modifier.weight(1f).padding(8.dp),
+                Modifier
+                    .weight(1f)
+                    .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(note.note.title, fontSize = 20.sp)
@@ -107,8 +109,8 @@ fun NoteCard(
                 HorizontalDivider(thickness = 1.dp)
                 Text(note.note.text)
             }
-            TextButton(onClick = { onDeleteNote(note) }, modifier = Modifier.padding(4.dp)) {
-                Text("Удалить")
+            TextButton(onClick = { onDeleteNote(note.note) }, modifier = Modifier.padding(4.dp)) {
+                Text(stringResource(R.string.delete))
             }
         }
     }
@@ -118,6 +120,8 @@ fun NoteCard(
 @Composable
 fun NoteCardPreview() {
     NotesTheme(darkTheme = true) {
-        NoteCard(NoteWithCategory(Note(0, "Заголовок", "Текст"), Category(1, "Учёба")))
+        NoteCard(NoteWithCategory(Note(0, stringResource(R.string.title),
+            stringResource(R.string.text)
+        ), Category(1, stringResource(R.string.study))))
     }
 }

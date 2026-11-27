@@ -50,8 +50,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         noteDao.insert(note)
                     }
                 }
-
-                noteDao.insert(note)
             }
         }
     }

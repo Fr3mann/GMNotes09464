@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.gr09462.notes.domain.database.Note
 import ru.gr09462.notes.ui.MainViewModel
@@ -53,13 +54,15 @@ class MainActivity : ComponentActivity() {
                             }
                         )
                         FlowRow(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             FilterChip(
                                 selected = filter == 0L,
                                 onClick = { viewModel.setFilter(0L) },
-                                label = { Text("Все") },
+                                label = { Text(stringResource(R.string.all)) },
                             )
                             categories.forEach { c ->
                                 FilterChip(
